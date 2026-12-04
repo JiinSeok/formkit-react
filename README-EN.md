@@ -399,7 +399,7 @@ Corner radius and control height are set with `--fk-` variables.
 
 ### Overriding with Classes
 
-Components pass `className` straight through, and the default look lives only inside `@layer formkit`. Rules in a layer always lose to unlayered rules and framework utilities, so the classes you pass win over the defaults regardless of their name or specificity.
+Components forward `className` to the DOM element. The default styles are in `@layer formkit`, so normal unlayered CSS rules override them regardless of selector specificity. For utility classes in another cascade layer, check the layer order.
 
 ```tsx
 <FormKit.Input name="email" className="rounded-none border-2 border-black" />
