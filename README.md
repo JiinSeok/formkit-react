@@ -11,11 +11,11 @@
 
 - 🎯 **Compound Component Pattern** - 깔끔하고 조합 가능한 API
 - 🔄 **React Hook Form 통합** - 성능 최적화
-- 🛡️ **Zod 스키마 지원** - 타입 안전 검증
+- 🛡️ **Zod 스키마 지원** - 타입 안전성을 갖춘 검증
 - ♿ **접근성 우선** - ARIA 준수
 - 🎨 **켜고 끄는 기본 테마** - 스타일시트를 불러오면 바로 쓸 만한 모양, 안 불러오면 순수 HTML
-- 📝 **TypeScript** - 완전한 타입 안정성
-- 🔒 **비밀번호 토글** - 내장 가시성 토글
+- 📝 **TypeScript** - 타입 안전성
+- 🔒 **비밀번호 토글** - 비밀번호 표시·숨기기
 - 🎛️ **Select 컴포넌트** - Radix UI 기반
 
 ## 📦 설치
@@ -44,8 +44,7 @@ npm install react react-dom 'zod@^4.6.6'
 import '@jiin.seok/formkit-react/styles.css'
 ```
 
-이 줄을 넣지 않으면 컴포넌트는 아무 스타일도 얹지 않은 순수 HTML로 그려집니다. 처음부터 직접
-그리고 싶으면 불러오지 않으면 됩니다. 스타일시트는 Tailwind를 요구하지 않으므로 어떤 앱에서도
+기본 테마 없이 직접 스타일을 지정하려면 이 import를 생략합니다. 스타일시트는 Tailwind를 요구하지 않으므로 어떤 앱에서도
 동작합니다.
 
 ## 🚀 빠른 시작
@@ -206,7 +205,7 @@ FormKit은 포괄적인 폼 컴포넌트 세트를 제공합니다:
 | schema        | ZodSchema               | ❌   | 검증을 위한 Zod 스키마                                                            |
 | defaultValues | object                  | ❌   | 기본 폼 값                                                                        |
 | locale        | `'ko' \| 'en'`          | ❌   | 자동 노출 문구(Select placeholder·비밀번호 aria-label)의 기본 언어. 기본값 `'en'` |
-| messages      | `Partial<FormMessages>` | ❌   | 개별 문구만 덮어쓰기. `locale` 기본값 위에 얕게 병합됨                            |
+| messages      | `Partial<FormMessages>` | ❌   | 개별 문구만 덮어쓰기. `locale` 기본값과 shallow merge                             |
 
 ```tsx
 // 폼 전체의 기본 문구를 한국어로
@@ -248,7 +247,7 @@ FormKit은 포괄적인 폼 컴포넌트 세트를 제공합니다:
 
 **기능:**
 
-- 🔒 `type="password"`에 대한 자동 비밀번호 가시성 토글
+- 🔒 `type="password"`에 대한 비밀번호 표시·숨기기 버튼
 - ✅ 확인 필드에 대한 자동 검증 (예: `confirmPassword`)
 - 🎯 완전한 TypeScript 지원
 
@@ -292,7 +291,7 @@ Radix UI를 사용한 드롭다운 선택 컴포넌트입니다.
 | --------- | --------- | ---- | ------------------- |
 | required  | boolean   | ❌   | 빨간색 별표(*) 표시 |
 | className | string    | ❌   | 커스텀 CSS 클래스   |
-| children  | ReactNode | ✅   | 범례 텍스트         |
+| children  | ReactNode | ✅   | 필드 그룹 제목      |
 
 ### FormKit.Label
 
@@ -305,9 +304,9 @@ Radix UI를 사용한 드롭다운 선택 컴포넌트입니다.
 
 ### FormKit.Description
 
-입력 예시나 형식을 안내하는 설명입니다. 같은 Field 안의 입력이 `aria-describedby`로 이 설명을 가리키므로, 스크린리더는 칸에 들어갔을 때 설명을 함께 읽습니다. 오류가 함께 있으면 설명과 오류를 모두 가리킵니다.
+입력 예시나 형식을 안내하는 설명입니다. 같은 Field 안의 입력이 `aria-describedby`로 이 설명을 가리키므로, 스크린 리더는 필드에 포커스가 이동하면 설명을 함께 읽습니다. 오류가 함께 있으면 설명과 오류를 모두 가리킵니다.
 
-설명은 칸 이름에는 섞이지 않습니다. Field가 `label`이라 그냥 두면 이름이 "예상 인원 수업에 참여하실 어르신 수"처럼 길어져, 칸 목록을 훑을 때 방해가 되기 때문입니다.
+`FormKit.Field`는 `label`로 렌더링합니다. 설명을 `aria-describedby`로 연결해 필드의 accessible name은 “예상 인원”으로 유지합니다.
 
 ```tsx
 <FormKit.Field>
@@ -381,7 +380,7 @@ Radix UI를 사용한 드롭다운 선택 컴포넌트입니다.
 
 ### 색 바꾸기
 
-기본 테마는 호스트 앱의 CSS 변수를 먼저 읽고, 없을 때만 자체 기본값으로 떨어집니다. `:root`에
+기본 테마는 호스트 앱의 CSS 변수를 먼저 읽고, 변수가 없으면 테마의 기본값을 사용합니다. `:root`에
 아래 변수 중 있는 것만 정의하면 그대로 반영됩니다. 값은 완전한 색상값(`oklch(...)`·`hsl(...)`·
 `#hex`)으로 씁니다.
 
@@ -397,7 +396,7 @@ Radix UI를 사용한 드롭다운 선택 컴포넌트입니다.
 }
 ```
 
-곡률·컨트롤 높이는 `--fk-` 변수로 바꿉니다.
+`border-radius`와 컨트롤 높이는 `--fk-` 변수로 바꿉니다.
 
 ```css
 :root {
@@ -408,9 +407,7 @@ Radix UI를 사용한 드롭다운 선택 컴포넌트입니다.
 
 ### 클래스로 덮어쓰기
 
-컴포넌트는 `className`을 그대로 흘려보내고, 기본 모양은 `@layer formkit` 안에서만 그립니다.
-레이어에 든 규칙은 레이어 밖 규칙과 프레임워크 유틸리티에 항상 지므로, 넘긴 클래스는 이름이
-무엇이든 특이성이 얼마든 기본값을 이깁니다.
+컴포넌트는 `className`을 DOM 요소에 전달합니다. 기본 스타일은 `@layer formkit`에 있으므로 layer 밖의 일반 CSS 규칙이 selector specificity와 관계없이 우선합니다. 다른 layer의 utility 클래스를 사용한다면 해당 layer의 우선순위를 확인합니다.
 
 ```tsx
 <FormKit.Input name="email" className="rounded-none border-2 border-black" />
